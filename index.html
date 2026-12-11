@@ -525,6 +525,11 @@ button { font: inherit; color: inherit; }
   transform: scaleX(0); transform-origin: left center; transition: transform .38s cubic-bezier(.2,.7,.2,1); }
 :root[data-theme="dark"] .job h3::before { background: rgba(var(--ink-rgb), .1); }
 .job:hover h3::before, .job:focus-within h3::before { transform: none; }
+/* the rows fall into three runs (work, projects, school), each opened by a small mono label on its own hairline */
+.rows .grp { padding: clamp(30px, 2.6vw, 48px) 0 10px; font: 400 calc(var(--fs-mono) + .5px)/1.6 var(--mono); letter-spacing: .08em; color: var(--muted); border-bottom: 1px solid var(--line); }
+.rows .grp:first-child { padding-top: clamp(18px, 1.6vw, 28px); }
+/* the role (or a project's stack) under each title: quiet mono, the same voice as the dates */
+.job .role { display: block; margin-top: 6px; font: 400 calc(var(--fs-mono) + .5px)/1.5 var(--mono); color: var(--muted); }
 .job p { margin: 4px 0 0; color: var(--ink-2); font-size: var(--fs-s); max-width: 62ch; }
 /* the row's one link sits with its paragraph and is as quiet as the other text links: blue only under the hand */
 .job .go { grid-column: 3; justify-self: end; display: inline-block; padding-block: 6px; font: 400 clamp(13px, calc(.2vw + 10px), 15px)/1 var(--mono); color: var(--ink-2); white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(var(--ink-rgb), .35); text-underline-offset: 4px; }
@@ -875,20 +880,24 @@ body.pal-on .cursor, .cursor.on.link, .cursor.on.dip { opacity: 0; }
   </section>
 
   <section class="sec" id="work" aria-label="Work">
-    <div class="sec-h"><span class="mono kick">03 — work</span><h2>Work <i>&amp; school</i></h2></div>
+    <div class="sec-h"><span class="mono kick">03 — work</span><h2>Work <i>&amp; projects</i></h2></div>
     <div class="rows">
-      <div class="job"><span class="mono">2026 — now</span><div><h3>Building Didao</h3><p>Real conversations don’t wait until you’re fluent. Didao lets you use the Chinese, or the English, you already know: its helper DaoDao finds natural wording while you’re texting or talking, explains tone and usage, and turns the expressions you actually needed into practice. It’s built around learning from what you’re trying to say. Waitlist open; iOS and Android coming soon.</p></div><a class="go" href="https://didao.app/" target="_blank" rel="noopener">didao.app <svg class="ne" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 7.8 7.6 2.4M3.4 2.4h4.2v4.2"/></svg></a></div>
-      <div class="job"><span class="mono">summer 2026</span><div><h3>China UnionPay Data Co., Ltd.</h3><p>Backend development intern on card issuance support systems, in Shanghai. Built and tested backend APIs for account and transaction inquiries used in integration testing across services, tracked down slow SQL on large tables and worked with the DBAs on indexing, and chased bugs through service logs, with scripts to reconcile account and transaction data and API docs for regression testing.</p></div></div>
-      <div class="job"><span class="mono">class of ’27</span><div><h3>University of Wisconsin–Madison</h3><p>B.S. Computer Science.</p></div></div>
-      <div class="job"><span class="mono">summer 2024</span><div><h3>Hangzhou Institute of Optics and Fine Mechanics</h3><p>Backend engineering intern for a research platform.</p></div></div>
+      <div class="grp mono">work</div>
+      <div class="job"><span class="mono">sep 2026 — now</span><div><h3>Building Didao</h3><span class="role mono">software engineer · Dao Labs</span><p>Didao lets you use the Chinese, or the English, you already know: its helper DaoDao finds natural wording while you’re texting or talking, and turns the expressions you actually needed into practice. Built the iOS voice pipeline (16 kHz audio streamed over WebSocket in 100 ms chunks, voice activity detection, endpointing, playback interruptions), moved inference to cloud services with retries, caching and usage limits at about 1.3 s to first token, and wrote the shared Kotlin Multiplatform module that streams Chinese–English completions and explanations as structured JSON. 190+ tests, shipped through Xcode Cloud and TestFlight. Waitlist open.</p></div><a class="go" href="https://didao.app/" target="_blank" rel="noopener">didao.app <svg class="ne" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 7.8 7.6 2.4M3.4 2.4h4.2v4.2"/></svg></a></div>
+      <div class="job"><span class="mono">jun — jul 2026</span><div><h3>China UnionPay Data Services</h3><span class="role mono">software engineering intern · Shanghai</span><p>Java services in Spring Boot and MyBatis-Plus for bank risk monitoring: configurable alert rules and scheduled T+1 processing, APIs for handling and reviewing alerts with a record of every action, SMS templates and limits on how often people get notified, and role- and row-level access checks behind the MySQL queries that feed alert lists and reports.</p></div></div>
+      <div class="job"><span class="mono">jul — aug 2024</span><div><h3>Hangzhou Institute of Optics and Fine Mechanics</h3><span class="role mono">backend development engineer · Hangzhou</span><p>Read the logs to find what was wrong with backend services and MySQL on an optical remote sensing research platform, and fixed it.</p></div></div>
+      <div class="grp mono">projects</div>
+      <div class="job"><span class="mono">nov — dec 2026</span><div><h3>Prompt Library</h3><span class="role mono">TypeScript · Next.js · PostgreSQL · Prisma · Claude API</span><p>A multi-tenant app for versioning and testing prompts. Membership checks and advisory locks keep workspaces private and never leave one without an admin, even when roles change at the same moment. The Claude API lives on the server only: JSON-schema outputs, streamed side-by-side comparisons, token and cost logs, daily limits per user. 51 pull requests in 12 days with Claude Code, merged behind GitHub Actions gates and 997 Vitest and Playwright tests.</p></div></div>
+      <div class="job"><span class="mono">nov 2026</span><div><h3>Course Copilot</h3><span class="role mono">CS 639 · Python · FastAPI · React · MySQL · Redis</span><p>A study-planner agent in a manifest-driven harness (dependency resolution, caching, verification, source checks) that ties review topics and materials to deadlines. A React quiz with a FastAPI scoring API that validates on the server and keeps snapshots of every attempt, and an MCP server over stdio that serves verified agent output and runs quizzes, filtering out citations to private sources.</p></div></div>
+      <div class="job"><span class="mono">oct 2026</span><div><h3>Course Q&amp;A Platform</h3><span class="role mono">CS 639 · FastAPI · MySQL · GitLab CI/CD · GCP</span><p>Commit-tagged Docker deploys from GitLab CI/CD to a GCP VM through OIDC federation and IAP, with Alembic migrations run before the backend starts. Fixed error serialization so HTTP 422 responses keep their field-level errors, and wrote the design for a CPU-only RAG service: per-course indexes, source citations, and what happens when inference fails.</p></div></div>
+      <div class="grp mono">school</div>
+      <div class="job"><span class="mono">class of ’27</span><div><h3>University of Wisconsin–Madison</h3><span class="role mono">B.S. Computer Science · GPA 3.65</span><p>Data structures, algorithms, operating systems, and AI-assisted software development.</p></div></div>
     </div>
     <dl class="stack">
-      <dt>ML / AI</dt><dd>RAG, embeddings, vector search (ChromaDB), LLM inference (Ollama, Qwen), realtime speech models, LLM-as-judge evaluation</dd>
-      <dt>Languages</dt><dd>Python, Swift, Kotlin, Java, C, JavaScript / TypeScript, SQL</dd>
-      <dt>Mobile &amp; audio</dt><dd>SwiftUI, Kotlin Multiplatform, AVAudioEngine, WebSocket streaming</dd>
-      <dt>Backend &amp; web</dt><dd>FastAPI, Flask, Node.js / Express, React, REST APIs</dd>
-      <dt>Data &amp; DevOps</dt><dd>MySQL, PostgreSQL, Redis, Docker, AWS (EC2, S3), GCP, GitLab CI/CD, Git</dd>
-      <dt>Tools</dt><dd>Claude Code (agentic coding), Xcode, VS Code, Linux / UNIX</dd>
+      <dt>Languages</dt><dd>Python, Java, TypeScript / JavaScript, SQL, Swift, Kotlin</dd>
+      <dt>Backend &amp; data</dt><dd>FastAPI, Spring Boot, Spring Cloud, SQLAlchemy, MyBatis-Plus, Prisma, MySQL, PostgreSQL, Redis</dd>
+      <dt>Apps &amp; AI</dt><dd>React, Next.js, SwiftUI, Kotlin Multiplatform, LLM integration, MCP, RAG</dd>
+      <dt>Infra &amp; testing</dt><dd>Docker Compose, GitLab CI/CD, GitHub Actions, GCP, Vercel, Git, Playwright, Vitest</dd>
     </dl>
   </section>
 
@@ -4448,7 +4457,7 @@ let palOpen;
     { k: 'madison', d: '麦城 · now · still deciding', run: () => window.__goChapter(3) },
 
     { k: 'loves', d: 'Dodgers, a record', run: go('#loves') },
-    { k: 'work', d: 'work & school', run: go('#work') },
+    { k: 'work', d: 'work & projects', run: go('#work') },
     { k: 'contact', d: 'say hi', run: go('#contact') },
     { k: 'email', d: 'copy my email', run: copy },
     { k: 'linkedin', d: 'open LinkedIn ↗\uFE0E', href: LI },
